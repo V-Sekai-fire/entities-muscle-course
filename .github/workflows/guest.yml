@@ -61,7 +61,7 @@ jobs:
             git clone --depth 1 "https://github.com/V-Sekai-fire/$1" "weft/$2"
             echo "$1 $(git -C "weft/$2" rev-parse HEAD)" >> siblings.txt
           }
-          clone contract-guest-runtime 2-contract/guest-runtime
+          clone contract-runtime-guest 2-contract/guest-runtime
           clone repository-riscv64-sysroot 5-repository/riscv64-sysroot
           clone interactor-lean-guest 3-interactor/lean-guest
           cat siblings.txt

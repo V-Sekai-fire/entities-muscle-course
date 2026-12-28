@@ -1,4 +1,4 @@
-# vmc.elf: contract-guest-runtime's shared guest build (no ggml) plus the Lean decoder's emitted C.
+# vmc.elf: contract-runtime-guest's shared guest build (no ggml) plus the Lean decoder's emitted C.
 # Configure with repository-riscv64-sysroot's toolchain.cmake; tools/build.exs does it all.
 # The host `lean` must be the release in lean-toolchain (v4.34.1): the emitted C has to match the runtime.
 cmake_minimum_required(VERSION 3.16)
@@ -6,7 +6,7 @@ project(entities_obstacle_course C CXX)
 
 set(WEFT_ROOT "${CMAKE_SOURCE_DIR}/../.." CACHE PATH "Root of the goal manifest's checkout")
 get_filename_component(WEFT_ROOT "${WEFT_ROOT}" ABSOLUTE)
-set(GUEST_RUNTIME_ROOT ${WEFT_ROOT}/2-contract/guest-runtime CACHE PATH "contract-guest-runtime's checkout")
+set(GUEST_RUNTIME_ROOT ${WEFT_ROOT}/2-contract/guest-runtime CACHE PATH "contract-runtime-guest's checkout")
 # Where the riscv64 Lean core comes from:
 #  - LEAN_GUEST_DIR=<interactor-lean-guest checkout>: build it (runtime with runtime-guest.patch, libuv,
 #    Init's C). This is what CI does; the first build takes about an hour.
